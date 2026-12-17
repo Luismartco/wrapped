@@ -56,7 +56,7 @@ export default function DocugestionSlide() {
               <img
                 src={ASSETS.docugestionLogo}
                 alt="Docugestión"
-                className="w-full max-w-[290px] h-auto object-contain drop-shadow-md"
+                className="w-full max-w-[290px] h-auto object-contain mix-blend-multiply"
               />
             </motion.div>
 
@@ -114,12 +114,12 @@ export default function DocugestionSlide() {
           </div>
         </motion.div>
 
-        {/* Right: Content */}
-        <div className="lg:col-span-7 space-y-4 order-1 lg:order-2">
-          <motion.div variants={fadeUpItem}>
+        {/* Right: Content symmetrically balanced */}
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4 order-1 lg:order-2">
+          <motion.div variants={fadeUpItem} className="flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#7BA8D9]/20 text-[#b8d8f8] border border-[#7BA8D9]/45 mb-2.5">
               <FileCheck2 size={14} />
-              Desarrollo #06 · Gestión Administrativa y RR. HH.
+              Desarrollo #05 · Gestión Administrativa y RR. HH.
             </span>
 
             <div className="relative inline-block py-1.5 px-3">

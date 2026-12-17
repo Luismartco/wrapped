@@ -33,11 +33,11 @@ export default function DigiturnoSlide() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
         {/* Left: Content & 4 luxury pillars */}
-        <div className="lg:col-span-7 space-y-4">
-          <motion.div variants={fadeUpItem}>
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+          <motion.div variants={fadeUpItem} className="flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#E2B345]/20 text-[#f5d47a] border border-[#E2B345]/45 mb-2.5">
               <MonitorPlay size={14} />
-              Desarrollo #03 · Atención al Paciente
+              Desarrollo #04 · Atención al Paciente
             </span>
 
             <div className="relative inline-block py-1.5 px-3">

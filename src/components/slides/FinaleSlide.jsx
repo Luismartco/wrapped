@@ -92,7 +92,7 @@ export default function FinaleSlide({ onRestart, onJumpSummary }) {
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full luxury-card font-bold text-sm sm:text-base cursor-pointer hover:bg-white/15"
             >
               <LayoutGrid size={18} />
-              Ver Top 6
+              Ver Top 9
             </motion.button>
           </motion.div>
         </div>

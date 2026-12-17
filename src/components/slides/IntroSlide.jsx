@@ -47,16 +47,17 @@ export default function IntroSlide({ onStart }) {
             variants={fadeUpItem}
             className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl"
           >
-            Un recorrido interactivo por las <strong className="text-white">6 plataformas internas</strong>{' '}
-            que hoy transforman la gestión, el soporte, la atención al paciente y la comunicación en{' '}
+            Un recorrido <strong className="text-white">en orden cronológico</strong> por las{' '}
+            <strong className="text-white">9 plataformas internas</strong> que hoy transforman la
+            gestión, el soporte, la atención al paciente y la comunicación en{' '}
             <strong className="text-[#8FBED2]">Clínica Salud Social</strong>.
           </motion.p>
 
           {/* Elegant mini value strip */}
           <motion.div variants={fadeUpItem} className="flex flex-wrap gap-2">
             {[
-              { icon: Layers, text: '6 Plataformas' },
-              { icon: ShieldCheck, text: '100% A la medida' },
+              { icon: Layers, text: '9 Plataformas' },
+              { icon: ShieldCheck, text: 'Orden cronológico' },
               { icon: HeartHandshake, text: 'Enfoque humano' },
             ].map(({ icon: Icon, text }) => (
               <span
@@ -107,7 +108,7 @@ export default function IntroSlide({ onStart }) {
               </div>
               <div className="px-3.5 py-2 rounded-2xl luxury-dark text-center shrink-0">
                 <div className="font-display text-lg sm:text-xl font-black text-[#E2B345] leading-none">
-                  06
+                  09
                 </div>
                 <div className="text-[10px] uppercase tracking-wider text-white/75 font-bold mt-0.5">
                   Soluciones

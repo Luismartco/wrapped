@@ -21,6 +21,9 @@ import DigiturnoSlide from './components/slides/DigiturnoSlide';
 import TableroSlide from './components/slides/TableroSlide';
 import IntranetSlide from './components/slides/IntranetSlide';
 import DocugestionSlide from './components/slides/DocugestionSlide';
+import SisInventorySlide from './components/slides/SisInventorySlide';
+import AudiFactSlide from './components/slides/AudiFactSlide';
+import PrintingSlide from './components/slides/PrintingSlide';
 import SummarySlide from './components/slides/SummarySlide';
 import FinaleSlide from './components/slides/FinaleSlide';
 
@@ -251,10 +254,16 @@ export default function App() {
         return <IntranetSlide />;
       case 'docugestion':
         return <DocugestionSlide />;
+      case 'sisinventory':
+        return <SisInventorySlide />;
+      case 'audifact':
+        return <AudiFactSlide />;
+      case 'printing':
+        return <PrintingSlide />;
       case 'summary':
         return <SummarySlide onJump={goTo} />;
       case 'finale':
-        return <FinaleSlide onRestart={() => goTo(0)} onJumpSummary={() => goTo(8)} />;
+        return <FinaleSlide onRestart={() => goTo(0)} onJumpSummary={() => goTo(11)} />;
       default:
         return null;
     }

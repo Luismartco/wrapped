@@ -36,7 +36,7 @@ function AnimatedNumber({ target, suffix = '' }) {
 const STATS = [
   {
     icon: Layers,
-    num: 6,
+    num: 9,
     suffix: '',
     label: 'Soluciones propias',
     desc: 'Diseñadas a la medida para responder a necesidades reales de cada área.',
@@ -89,8 +89,8 @@ export default function StatsSlide({ onJump }) {
         </div>
 
         <p className="text-xs sm:text-sm text-white/80 max-w-2xl mx-auto">
-          Antes de entrar en detalle, descubre la dimensión de lo que construimos juntos para
-          fortalecer el día a día de Clínica Salud Social.
+          A continuación conocerás nuestros 9 desarrollos presentados en{' '}
+          <strong className="text-[#8FBED2]">orden cronológico</strong> de creación.
         </p>
       </motion.div>
 
@@ -150,24 +150,26 @@ export default function StatsSlide({ onJump }) {
         })}
       </div>
 
-      {/* Symmetrical 6-pill quick jump grid (3x2 on medium, 6-in-a-row on xl) */}
+      {/* Symmetrical 3x3 quick jump grid for all 9 developments */}
       <motion.div
         variants={fadeUpItem}
-        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-0.5"
+        className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-0.5 max-w-4xl mx-auto"
       >
         {ECOSYSTEM_SUMMARY.map((app, idx) => (
           <motion.button
             key={app.name}
-            whileHover={{ scale: 1.04, y: -2 }}
+            whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => onJump(app.slideIndex)}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-full luxury-card text-xs font-bold cursor-pointer hover:bg-white/15 transition-colors truncate"
+            className="inline-flex items-center justify-between gap-1.5 px-3 py-1.5 rounded-full luxury-card text-xs font-bold cursor-pointer hover:bg-white/15 transition-colors"
             style={{ borderColor: `${app.color}70` }}
           >
-            <span className="font-display font-black shrink-0" style={{ color: app.color }}>
-              0{idx + 1}
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <span className="font-display font-black shrink-0" style={{ color: app.color }}>
+                0{idx + 1}
+              </span>
+              <span className="truncate">{app.name}</span>
             </span>
-            <span className="truncate">{app.name}</span>
             <ArrowUpRight size={13} style={{ color: app.color }} className="shrink-0" />
           </motion.button>
         ))}

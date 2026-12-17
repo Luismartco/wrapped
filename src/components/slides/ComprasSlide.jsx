@@ -24,11 +24,11 @@ export default function ComprasSlide() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
         {/* Left: Content & Interactive 5-Stage Pipeline */}
-        <div className="lg:col-span-7 space-y-4">
-          <motion.div variants={fadeUpItem}>
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+          <motion.div variants={fadeUpItem} className="flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#3BB24A]/20 text-[#a5f5ae] border border-[#3BB24A]/45 mb-2.5">
               <ShoppingBag size={14} />
-              Desarrollo #01 · Abastecimiento
+              Desarrollo #09 · Abastecimiento
             </span>
 
             <div className="relative inline-block py-1.5 px-3">

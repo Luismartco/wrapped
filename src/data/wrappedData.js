@@ -3,8 +3,9 @@ import clinicLogo from '../assets/multimedia/logo.png';
 import digiturnoLogo from '../assets/multimedia/digiturno/image.png';
 import ticketsLogo from '../assets/multimedia/ticksalud/logo.png';
 import docugestionLogo from '../assets/multimedia/docugestion/logo_docugestion.png';
+import sisinventoryLogo from '../assets/multimedia/sisinventory/image.png';
 
-// Optimized photos (30x lighter for instant 0ms rendering)
+// Optimized photos & logos (fast 0ms rendering)
 import comprasBg from '../assets/optimized/compras.jpg';
 import digiturnoBg from '../assets/optimized/digiturno-bg.jpg';
 import teamPhoto from '../assets/optimized/team.jpg';
@@ -12,6 +13,8 @@ import intranetHero from '../assets/optimized/intranet.jpg';
 import tableroImg from '../assets/optimized/tablero.jpg';
 import ticketsImg1 from '../assets/optimized/tickets1.jpg';
 import ticketsImg2 from '../assets/optimized/tickets2.jpg';
+import audifactLogo from '../assets/optimized/audifact-logo.png';
+import printingLogo from '../assets/optimized/printing-logo.png';
 
 export const ASSETS = {
   clinicLogo,
@@ -19,6 +22,9 @@ export const ASSETS = {
   digiturnoBg,
   digiturnoLogo,
   docugestionLogo,
+  sisinventoryLogo,
+  audifactLogo,
+  printingLogo,
   teamPhoto,
   intranetHero,
   tableroImg,
@@ -66,25 +72,11 @@ export const SLIDES = [
     },
   },
   {
-    id: 'compras',
-    label: 'Gestión de Compras',
+    id: 'tickets',
+    label: 'TicketsIT',
     chapter: '02',
     duration: 14000,
     transition: 'slideFlip',
-    palette: {
-      bg: 'linear-gradient(135deg, #123328 0%, #1d5743 50%, #244956 100%)',
-      accent: '#3BB24A',
-      accent2: '#8FBED2',
-      glow1: 'rgba(59, 178, 74, 0.28)',
-      glow2: 'rgba(91, 154, 147, 0.26)',
-    },
-  },
-  {
-    id: 'tickets',
-    label: 'TicketsIT',
-    chapter: '03',
-    duration: 14000,
-    transition: 'curtainRise',
     palette: {
       bg: 'linear-gradient(135deg, #1a274d 0%, #2d4278 52%, #415388 100%)',
       accent: '#8FBED2',
@@ -94,11 +86,39 @@ export const SLIDES = [
     },
   },
   {
-    id: 'digiturno',
-    label: 'Digiturno',
+    id: 'audifact',
+    label: 'AudiFact',
+    chapter: '03',
+    duration: 14500,
+    transition: 'curtainRise',
+    palette: {
+      bg: 'linear-gradient(135deg, #131d3b 0%, #283a6e 50%, #3e3357 100%)',
+      accent: '#E2B345',
+      accent2: '#8FBED2',
+      glow1: 'rgba(65, 83, 136, 0.38)',
+      glow2: 'rgba(226, 179, 69, 0.26)',
+    },
+  },
+  {
+    id: 'sisinventory',
+    label: 'SisInventory',
     chapter: '04',
     duration: 14500,
     transition: 'radialTwist',
+    palette: {
+      bg: 'linear-gradient(135deg, #2e1d0d 0%, #5c3814 48%, #222e4f 100%)',
+      accent: '#E2B345',
+      accent2: '#8FBED2',
+      glow1: 'rgba(217, 140, 10, 0.34)',
+      glow2: 'rgba(65, 83, 136, 0.30)',
+    },
+  },
+  {
+    id: 'digiturno',
+    label: 'Digiturno',
+    chapter: '05',
+    duration: 14500,
+    transition: 'slideFlip',
     palette: {
       bg: 'linear-gradient(135deg, #2b0f45 0%, #4a196e 50%, #32245e 100%)',
       accent: '#E2B345',
@@ -108,9 +128,37 @@ export const SLIDES = [
     },
   },
   {
+    id: 'docugestion',
+    label: 'Docugestión',
+    chapter: '06',
+    duration: 14500,
+    transition: 'diagonalWipe',
+    palette: {
+      bg: 'linear-gradient(135deg, #162347 0%, #2b4580 50%, #3a3f6b 100%)',
+      accent: '#7BA8D9',
+      accent2: '#E2B345',
+      glow1: 'rgba(123, 168, 217, 0.32)',
+      glow2: 'rgba(226, 179, 69, 0.24)',
+    },
+  },
+  {
+    id: 'intranet',
+    label: 'Intranet Corporativa',
+    chapter: '07',
+    duration: 14000,
+    transition: 'curtainRise',
+    palette: {
+      bg: 'linear-gradient(135deg, #143638 0%, #2b6460 52%, #29456b 100%)',
+      accent: '#8FBED2',
+      accent2: '#5B9A93',
+      glow1: 'rgba(91, 154, 147, 0.34)',
+      glow2: 'rgba(143, 190, 210, 0.24)',
+    },
+  },
+  {
     id: 'tablero',
     label: 'Tablero Hospitalario',
-    chapter: '05',
+    chapter: '08',
     duration: 14500,
     transition: 'slideFlip',
     palette: {
@@ -122,37 +170,37 @@ export const SLIDES = [
     },
   },
   {
-    id: 'intranet',
-    label: 'Intranet Corporativa',
-    chapter: '06',
-    duration: 14000,
-    transition: 'diagonalWipe',
+    id: 'printing',
+    label: 'Printing',
+    chapter: '09',
+    duration: 13000,
+    transition: 'radialTwist',
     palette: {
-      bg: 'linear-gradient(135deg, #143638 0%, #2b6460 52%, #29456b 100%)',
+      bg: 'linear-gradient(135deg, #11263c 0%, #1f4868 50%, #27345c 100%)',
       accent: '#8FBED2',
-      accent2: '#5B9A93',
-      glow1: 'rgba(91, 154, 147, 0.34)',
-      glow2: 'rgba(143, 190, 210, 0.24)',
+      accent2: '#E2B345',
+      glow1: 'rgba(143, 190, 210, 0.34)',
+      glow2: 'rgba(226, 179, 69, 0.22)',
     },
   },
   {
-    id: 'docugestion',
-    label: 'Docugestión',
-    chapter: '07',
-    duration: 14500,
-    transition: 'curtainRise',
+    id: 'compras',
+    label: 'Gestión de Compras',
+    chapter: '10',
+    duration: 14000,
+    transition: 'diagonalWipe',
     palette: {
-      bg: 'linear-gradient(135deg, #162347 0%, #2b4580 50%, #3a3f6b 100%)',
-      accent: '#7BA8D9',
-      accent2: '#E2B345',
-      glow1: 'rgba(123, 168, 217, 0.32)',
-      glow2: 'rgba(226, 179, 69, 0.24)',
+      bg: 'linear-gradient(135deg, #123328 0%, #1d5743 50%, #244956 100%)',
+      accent: '#3BB24A',
+      accent2: '#8FBED2',
+      glow1: 'rgba(59, 178, 74, 0.28)',
+      glow2: 'rgba(91, 154, 147, 0.26)',
     },
   },
   {
     id: 'summary',
-    label: 'Top 6 Innovación',
-    chapter: '08',
+    label: 'Top 9 Innovación',
+    chapter: '11',
     duration: 13000,
     transition: 'zoomBurst',
     palette: {
@@ -166,7 +214,7 @@ export const SLIDES = [
   {
     id: 'finale',
     label: '¡Con pasión para servir!',
-    chapter: '09',
+    chapter: '12',
     duration: 0,
     transition: 'curtainRise',
     palette: {
@@ -286,47 +334,127 @@ export const DOCUGESTION_DATA = {
   ],
 };
 
+export const SISINVENTORY_DATA = {
+  highlights: [
+    'Gestión centralizada de equipos, dispositivos y direcciones de red',
+    'Control de asignaciones, mantenimientos e historial de cambios',
+    'Ingreso tradicional o ágil mediante lectura de código QR',
+    'Roles con permisos detallados según responsabilidad',
+    'Importación masiva de registros desde Excel y CSV',
+    'Firmas digitales en actas y generación de reportes en PDF',
+  ],
+  modules: [
+    { label: 'Equipos y dispositivos', status: 'Control total de activos' },
+    { label: 'Acceso con código QR', status: 'Consulta y validación ágil' },
+    { label: 'Mantenimientos y firmas', status: 'Actas digitales y PDF' },
+  ],
+};
+
+export const AUDIFACT_DATA = {
+  highlights: [
+    'Gestión de especialistas, especialidades, razones sociales y usuarios',
+    'Registro de contratistas (personas naturales y jurídicas)',
+    'Administración de tarifas y conceptos de glosa',
+    'Auditoría de facturas con detalle de ítems por paciente y especialista',
+    'Cálculo automático de valores facturados, glosas y pagos autorizados',
+    'Flujo de visto bueno, anulación, búsquedas con filtros y exportación PDF',
+  ],
+  steps: [
+    { label: 'Facturado', desc: 'Revisión por paciente y especialista' },
+    { label: 'Glosas', desc: 'Aplicación de conceptos y tarifas' },
+    { label: 'Visto bueno', desc: 'Autorización de pago y soporte PDF' },
+  ],
+};
+
+export const PRINTING_DATA = {
+  inks: [
+    { name: 'Cian', level: 84, color: '#06b6d4' },
+    { name: 'Magenta', level: 68, color: '#ec4899' },
+    { name: 'Amarillo', level: 91, color: '#facc15' },
+    { name: 'Negro', level: 54, color: '#cbd5e1' },
+  ],
+  pillars: [
+    {
+      title: 'Monitoreo remoto en red',
+      desc: 'Consulta centralizada del nivel de tinta de cada impresora desde cualquier equipo.',
+    },
+    {
+      title: 'Cero desplazamientos manuales',
+      desc: 'Evita recorrer las diferentes áreas de la clínica para revisar consumibles físicamente.',
+    },
+    {
+      title: 'Prevención oportuna',
+      desc: 'Permite anticipar recargas y cambios de cartuchos antes de detener la operación.',
+    },
+    {
+      title: 'Ahorro de tiempo diario',
+      desc: 'Agiliza la labor del equipo de soporte y asegura continuidad en la impresión.',
+    },
+  ],
+};
+
 export const ECOSYSTEM_SUMMARY = [
   {
     slideIndex: 2,
-    name: 'Gestión de Compras',
-    tagline: 'Trazabilidad total de solicitud a entrega',
-    color: '#3BB24A',
-    badge: '5 etapas · 5 roles',
-  },
-  {
-    slideIndex: 3,
     name: 'TicketsIT',
     tagline: 'Soporte interno ágil y medible',
     color: '#8FBED2',
-    badge: 'Soporte · Informes Excel',
+    badge: 'Soporte · Excel',
+  },
+  {
+    slideIndex: 3,
+    name: 'AudiFact',
+    tagline: 'Auditoría y glosas de honorarios',
+    color: '#E2B345',
+    badge: 'Visto bueno · PDF',
   },
   {
     slideIndex: 4,
+    name: 'SisInventory',
+    tagline: 'Inventario tecnológico, QR y firmas',
+    color: '#D98C0A',
+    badge: 'Activos · PDF',
+  },
+  {
+    slideIndex: 5,
     name: 'Digiturno',
-    tagline: 'Turnos ordenados con kiosco, pantalla y voz',
+    tagline: 'Turnos con kiosco, pantalla y voz',
     color: '#E2B345',
     badge: 'Atención al paciente',
   },
   {
-    slideIndex: 5,
+    slideIndex: 6,
+    name: 'Docugestión',
+    tagline: 'Talento humano, permisos y certificados',
+    color: '#7BA8D9',
+    badge: 'Gestión RR. HH.',
+  },
+  {
+    slideIndex: 7,
+    name: 'Intranet Corporativa',
+    tagline: 'Noticias, eventos y comunicación',
+    color: '#5B9A93',
+    badge: 'Cultura y conexión',
+  },
+  {
+    slideIndex: 8,
     name: 'Tablero Hospitalario',
     tagline: 'Censo clínico actualizado cada hora',
     color: '#C44831',
     badge: 'Indicadores · CIE-10',
   },
   {
-    slideIndex: 6,
-    name: 'Intranet Corporativa',
-    tagline: 'Noticias, eventos y comunicación interna',
-    color: '#5B9A93',
-    badge: 'Cultura y conexión',
+    slideIndex: 9,
+    name: 'Printing',
+    tagline: 'Niveles de tinta en red al instante',
+    color: '#8FBED2',
+    badge: 'Monitoreo remoto',
   },
   {
-    slideIndex: 7,
-    name: 'Docugestión',
-    tagline: 'Talento humano, permisos, turnos y certificados',
-    color: '#7BA8D9',
-    badge: 'Gestión administrativa',
+    slideIndex: 10,
+    name: 'Gestión de Compras',
+    tagline: 'Trazabilidad total de solicitud a entrega',
+    color: '#3BB24A',
+    badge: '5 etapas · 5 roles',
   },
 ];

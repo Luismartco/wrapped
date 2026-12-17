@@ -1,7 +1,13 @@
 import { motion } from 'framer-motion';
-import { Activity, CheckCircle2, RefreshCw, Download } from 'lucide-react';
+import { Activity, CheckCircle2, RefreshCw, Download, Shield, FileText } from 'lucide-react';
 import { ASSETS, TABLERO_DATA } from '../../data/wrappedData';
 import { staggerContainer, fadeUpItem, popInCard } from '../MotionPresets';
+
+const TABLERO_PILLARS = [
+  { icon: RefreshCw, title: 'Siempre actualizado', desc: 'Sincronización automática cada hora y carga manual.' },
+  { icon: FileText, title: 'Detalle clínico', desc: 'Consulta directa de fichas clínicas y reportes.' },
+  { icon: Shield, title: 'Acceso seguro', desc: 'Roles diferenciados y administración de usuarios.' },
+];
 
 export default function TableroSlide() {
   return (
@@ -13,8 +19,11 @@ export default function TableroSlide() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
         {/* Left: Clinic photo + animated clinical indicator dashboard */}
-        <motion.div variants={popInCard} className="lg:col-span-5 flex flex-col gap-3.5 order-2 lg:order-1">
-          <div className="relative rounded-[26px] overflow-hidden border border-white/25 shadow-2xl flex-1 min-h-[180px] w-full bg-[#401712] group">
+        <motion.div
+          variants={popInCard}
+          className="lg:col-span-5 flex flex-col gap-3.5 order-2 lg:order-1"
+        >
+          <div className="relative rounded-[26px] overflow-hidden border border-white/25 shadow-2xl flex-1 min-h-[190px] w-full bg-[#401712] group">
             <img
               src={ASSETS.tableroImg}
               alt="Tablero Hospitalario Clínica Salud Social"
@@ -31,8 +40,7 @@ export default function TableroSlide() {
             </div>
           </div>
 
-          {/* Animated Indicator Panel with radial highlight + bars */}
-          <div className="luxury-dark rounded-2xl p-4 border-[#E2B345]/35 space-y-2.5">
+          <div className="luxury-dark rounded-2xl p-4 border-[#E2B345]/35 space-y-2.5 shrink-0">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#f5d47a]">
                 Indicadores del censo hospitalario
@@ -72,12 +80,12 @@ export default function TableroSlide() {
           </div>
         </motion.div>
 
-        {/* Right: Content */}
-        <div className="lg:col-span-7 space-y-4 order-1 lg:order-2">
-          <motion.div variants={fadeUpItem}>
+        {/* Right: Content symmetrically balanced from top to bottom */}
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4 order-1 lg:order-2">
+          <motion.div variants={fadeUpItem} className="flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#E2B345]/20 text-[#f5d47a] border border-[#E2B345]/45 mb-2.5">
               <Activity size={14} />
-              Desarrollo #04 · Inteligencia Hospitalaria
+              Desarrollo #07 · Inteligencia Hospitalaria
             </span>
 
             <div className="relative inline-block py-1.5 px-3">
@@ -107,6 +115,26 @@ export default function TableroSlide() {
               </motion.div>
             ))}
           </div>
+
+          {/* Enriched Operational Pillars Card aligned with bottom of left column */}
+          <motion.div
+            variants={fadeUpItem}
+            className="luxury-dark rounded-2xl p-4 border-[#E2B345]/35"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {TABLERO_PILLARS.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="rounded-xl p-2.5 bg-white/[0.06] border border-white/10"
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#f5d47a]">
+                    <Icon size={13} /> {title}
+                  </div>
+                  <div className="text-[11px] text-white/75 leading-snug mt-1">{desc}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </motion.div>

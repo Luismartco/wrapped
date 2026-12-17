@@ -11,6 +11,12 @@ const TICKET_STATES = [
   { label: 'Resuelto y cerrado', color: '#3BB24A' },
 ];
 
+const ROLE_DETAILS = [
+  { role: 'Usuario', desc: 'Crea solicitudes, adjunta evidencias y sigue su caso.' },
+  { role: 'IT', desc: 'Atiende, documenta avances y resuelve incidencias.' },
+  { role: 'Administrador', desc: 'Asigna, supervisa métricas y exporta informes.' },
+];
+
 export default function TicketsSlide() {
   const [statusIdx, setStatusIdx] = useState(0);
 
@@ -29,9 +35,12 @@ export default function TicketsSlide() {
       className="w-full max-w-7xl mx-auto"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
-        {/* Left: Layered visual composition — symmetrically matched to text height */}
-        <motion.div variants={popInCard} className="lg:col-span-5 flex flex-col gap-3.5 order-2 lg:order-1 relative">
-          <div className="relative rounded-[28px] overflow-hidden border border-white/25 shadow-2xl flex-1 min-h-[220px] w-full bg-[#1a274d] group">
+        {/* Left: Layered visual composition */}
+        <motion.div
+          variants={popInCard}
+          className="lg:col-span-5 flex flex-col gap-3.5 order-2 lg:order-1 relative"
+        >
+          <div className="relative rounded-[28px] overflow-hidden border border-white/25 shadow-2xl flex-1 min-h-[240px] w-full bg-[#1a274d] group">
             <img
               src={ASSETS.ticketsImg1}
               alt="TicketsIT Mesa de Ayuda"
@@ -44,7 +53,6 @@ export default function TicketsSlide() {
               <span className="text-[#415388] font-display font-black text-sm">TicketsIT</span>
             </div>
 
-            {/* Live ticket lifecycle bar */}
             <div className="absolute bottom-3.5 left-3.5 right-3.5 px-4 py-2.5 rounded-2xl luxury-dark border-[#8FBED2]/40 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs sm:text-[13px] font-bold">
@@ -75,25 +83,24 @@ export default function TicketsSlide() {
             </div>
           </div>
 
-          {/* Secondary overlapping detail card */}
-          <div className="luxury-card grid grid-cols-[105px_1fr] gap-3.5 items-center p-3 rounded-2xl">
+          <div className="luxury-card grid grid-cols-[100px_1fr] gap-3.5 items-center p-3 rounded-2xl shrink-0">
             <img
               src={ASSETS.ticketsImg2}
               alt="Equipo de Soporte Técnico"
-              className="w-[105px] h-[78px] object-cover rounded-xl border border-white/15"
+              className="w-[100px] h-[74px] object-cover rounded-xl border border-white/15"
             />
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="text-xs sm:text-sm font-bold">
                 Comunicación, métricas y control en línea
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
                   <Mail size={12} className="text-[#8FBED2]" /> Alertas correo
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
                   <FileSpreadsheet size={12} className="text-[#3BB24A]" /> Excel
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">
                   <Users size={12} className="text-[#E2B345]" /> En línea
                 </span>
               </div>
@@ -101,12 +108,12 @@ export default function TicketsSlide() {
           </div>
         </motion.div>
 
-        {/* Right: Content */}
-        <div className="lg:col-span-7 space-y-4 order-1 lg:order-2">
-          <motion.div variants={fadeUpItem}>
+        {/* Right: Content symmetrically balanced from top to bottom */}
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4 order-1 lg:order-2">
+          <motion.div variants={fadeUpItem} className="flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#8FBED2]/20 text-[#8FBED2] border border-[#8FBED2]/45 mb-2.5">
               <Headphones size={14} />
-              Desarrollo #02 · Mesa de Soporte
+              Desarrollo #01 · Mesa de Soporte
             </span>
 
             <div className="relative inline-block py-1.5 px-3">
@@ -118,7 +125,7 @@ export default function TicketsSlide() {
             </div>
 
             <p className="text-sm sm:text-base text-white/85 mt-2 max-w-xl leading-relaxed">
-              Aplicación web interna de soporte técnico de Clínica Salud Social para gestionar cada
+              Aplicación interna de soporte técnico de Clínica Salud Social para gestionar cada
               solicitud con prioridad, orden y visibilidad total.
             </p>
           </motion.div>
@@ -137,18 +144,25 @@ export default function TicketsSlide() {
             ))}
           </div>
 
-          <motion.div variants={fadeUpItem} className="flex flex-wrap items-center gap-2.5 pt-1">
-            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#8FBED2] mr-1">
-              <Shield size={14} />3 Roles de atención:
-            </span>
-            {TICKETS_DATA.roles.map((role) => (
-              <span
-                key={role}
-                className="px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-bold luxury-card border-[#8FBED2]/50"
-              >
-                {role}
-              </span>
-            ))}
+          {/* Enriched 3-Role Breakdown Card aligned with bottom of left column */}
+          <motion.div
+            variants={fadeUpItem}
+            className="luxury-dark rounded-2xl p-4 border-[#8FBED2]/35 space-y-2.5"
+          >
+            <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-[#8FBED2]">
+              <Shield size={13} /> 3 Roles integrados en la mesa de ayuda
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {ROLE_DETAILS.map((r) => (
+                <div
+                  key={r.role}
+                  className="rounded-xl p-2.5 bg-white/[0.06] border border-white/10"
+                >
+                  <div className="text-xs font-extrabold text-[#8FBED2]">{r.role}</div>
+                  <div className="text-[11px] text-white/75 leading-snug mt-0.5">{r.desc}</div>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
